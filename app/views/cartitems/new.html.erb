@@ -1,0 +1,14 @@
+<h1>カートアイテムページ</h1>
+
+<p>商品名称：<%= @product.name %></p>
+<p>商品価格：<%= @product.price %>円</p>
+
+<%= form_with(model: @cart_item, url: cart_items_path(product_id: @product.id), local: true) do |f| %>
+  <p>
+    数量：
+    <%= f.number_field :qty, min: 1, value: 1 %>
+  </p>
+  <p>
+    <%= f.submit "商品を登録する" %>
+  </p>
+<% end %>
